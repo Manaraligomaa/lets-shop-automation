@@ -1,5 +1,5 @@
 import { test, expect } from '../../fixtures/test';
-import { details } from '../../utils/test-case';
+import { details, title } from '../../utils/test-case';
 import { resolve } from '../../utils/test-data';
 import { Endpoint } from '../../api/endpoints';
 import raw from '../../data/checkout.data.json';
@@ -16,13 +16,13 @@ test.describe(data.title, { tag: `@${data.feature}` }, () => {
   });
 
   for (const row of data.shippingEmail) {
-    test(`${row.tc}: ${row.name}`, details(row), async ({ checkoutPage }) => {
+    test(title(row), details(row), async ({ checkoutPage }) => {
       await expect(checkoutPage.shippingEmail).toHaveValue(row.expectedEmail);
     });
   }
 
   for (const row of data.countrySearch) {
-    test(`${row.tc}: ${row.name}`, details(row), async ({ checkoutPage }) => {
+    test(title(row), details(row), async ({ checkoutPage }) => {
       await checkoutPage.typeCountry(row.typed);
       await expect(checkoutPage.countryOption(row.country)).toBeVisible();
       await checkoutPage.chooseCountry(row.country);
@@ -31,7 +31,7 @@ test.describe(data.title, { tag: `@${data.feature}` }, () => {
   }
 
   for (const row of data.missingCountry) {
-    test(`${row.tc}: ${row.name}`, details(row), async ({ network, checkoutPage, toast }) => {
+    test(title(row), details(row), async ({ network, checkoutPage, toast }) => {
       await checkoutPage.placeOrder();
       await expect(toast.container).toContainText(row.expectedToast);
       expect(network.callsTo(Endpoint.createOrder)).toHaveLength(0);

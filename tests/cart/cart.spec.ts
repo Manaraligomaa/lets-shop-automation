@@ -1,5 +1,5 @@
 import { test, expect } from '../../fixtures/test';
-import { details, Lock } from '../../utils/test-case';
+import { details, Lock, title } from '../../utils/test-case';
 import { resolve } from '../../utils/test-data';
 import raw from '../../data/cart.data.json';
 
@@ -21,7 +21,7 @@ test.describe(data.title, { tag: `@${data.feature}`, lock: Lock.cart }, () => {
   // UI actions are also checked on the server (cartApi), so a UI that only looks right still fails. The page
   // objects wait for the add/remove response, so one read is enough (the client retries a stalled call).
   for (const row of data.addFromDashboard) {
-    test(`${row.tc}: ${row.name}`, details(row), async ({ dashboardPage, cartPage, cartApi, header, toast }) => {
+    test(title(row), details(row), async ({ dashboardPage, cartPage, cartApi, header, toast }) => {
       await dashboardPage.open();
       await dashboardPage.addToCart(row.product);
       await expect(toast.container).toContainText(data.addedToast);
@@ -34,7 +34,7 @@ test.describe(data.title, { tag: `@${data.feature}`, lock: Lock.cart }, () => {
   }
 
   for (const row of data.addFromDetails) {
-    test(`${row.tc}: ${row.name}`, details(row), async ({ productDetailsPage, cartPage, cartApi, toast }) => {
+    test(title(row), details(row), async ({ productDetailsPage, cartPage, cartApi, toast }) => {
       await productDetailsPage.openProduct(row.productId);
       await productDetailsPage.addToCart();
       await expect(toast.container).toContainText(data.addedToast);
@@ -46,7 +46,7 @@ test.describe(data.title, { tag: `@${data.feature}`, lock: Lock.cart }, () => {
   }
 
   for (const row of data.cartContents) {
-    test(`${row.tc}: ${row.name}`, details(row), async ({ cartApi, cartPage }) => {
+    test(title(row), details(row), async ({ cartApi, cartPage }) => {
       await cartApi.add(...row.products);
       await cartPage.open();
       for (const product of row.products) await expect(cartPage.item(product)).toBeVisible();
@@ -56,7 +56,7 @@ test.describe(data.title, { tag: `@${data.feature}`, lock: Lock.cart }, () => {
   }
 
   for (const row of data.cartCount) {
-    test(`${row.tc}: ${row.name}`, details(row), async ({ cartApi, dashboardPage, header }) => {
+    test(title(row), details(row), async ({ cartApi, dashboardPage, header }) => {
       await cartApi.add(...row.products);
       await dashboardPage.open();
       await expect(header.button('Cart')).toContainText(row.expectedCount);
@@ -64,7 +64,7 @@ test.describe(data.title, { tag: `@${data.feature}`, lock: Lock.cart }, () => {
   }
 
   for (const row of data.remove) {
-    test(`${row.tc}: ${row.name}`, details(row), async ({ cartApi, cartPage }) => {
+    test(title(row), details(row), async ({ cartApi, cartPage }) => {
       await cartApi.add(...row.products);
       await cartPage.open();
       await cartPage.remove(row.remove);
@@ -75,7 +75,7 @@ test.describe(data.title, { tag: `@${data.feature}`, lock: Lock.cart }, () => {
   }
 
   for (const row of data.removeLast) {
-    test(`${row.tc}: ${row.name}`, details(row), async ({ cartApi, cartPage }) => {
+    test(title(row), details(row), async ({ cartApi, cartPage }) => {
       await cartApi.add(...row.products);
       await cartPage.open();
       await cartPage.remove(row.remove);
@@ -85,7 +85,7 @@ test.describe(data.title, { tag: `@${data.feature}`, lock: Lock.cart }, () => {
   }
 
   for (const row of data.checkout) {
-    test(`${row.tc}: ${row.name}`, details(row), async ({ page, cartApi, cartPage, checkoutPage }) => {
+    test(title(row), details(row), async ({ page, cartApi, cartPage, checkoutPage }) => {
       await cartApi.add(...row.products);
       await cartPage.open();
       await cartPage.checkout();
@@ -96,7 +96,7 @@ test.describe(data.title, { tag: `@${data.feature}`, lock: Lock.cart }, () => {
   }
 
   for (const row of data.buyNow) {
-    test(`${row.tc}: ${row.name}`, details(row), async ({ page, cartApi, cartPage, checkoutPage }) => {
+    test(title(row), details(row), async ({ page, cartApi, cartPage, checkoutPage }) => {
       await cartApi.add(...row.products);
       await cartPage.open();
       await cartPage.buyNow(row.buy);
@@ -108,7 +108,7 @@ test.describe(data.title, { tag: `@${data.feature}`, lock: Lock.cart }, () => {
 
   // Known bug: only the subtotal assertion is expected to fail (test.fail right before it), not the steps.
   for (const row of data.subtotalAfterRemove) {
-    test(`${row.tc}: ${row.name}`, details(row), async ({ cartApi, cartPage }) => {
+    test(title(row), details(row), async ({ cartApi, cartPage }) => {
       await cartApi.add(...row.products);
       await cartPage.open();
       await cartPage.remove(row.remove);

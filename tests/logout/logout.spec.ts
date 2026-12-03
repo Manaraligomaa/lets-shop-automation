@@ -1,6 +1,6 @@
 import { test, expect } from '../../fixtures/test';
 import { Endpoint } from '../../api/endpoints';
-import { details, Lock } from '../../utils/test-case';
+import { details, Lock, title } from '../../utils/test-case';
 import { resolve } from '../../utils/test-data';
 import raw from '../../data/logout.data.json';
 
@@ -11,7 +11,7 @@ test.describe(data.title, { tag: `@${data.feature}` }, () => {
   test.use({ account: 'shared' });
 
   for (const row of data.signOutFrom) {
-    test(`${row.tc}: ${row.name}`, details(row), async ({ page, protectedPage, header, toast }) => {
+    test(title(row), details(row), async ({ page, protectedPage, header, toast }) => {
       await protectedPage.openRoute(row.startRoute);
       await header.navigate('Sign Out');
       await expect(page).toHaveRoute(data.loginRoute);
@@ -20,7 +20,7 @@ test.describe(data.title, { tag: `@${data.feature}` }, () => {
   }
 
   for (const row of data.lockedAfterSignOut) {
-    test(`${row.tc}: ${row.name}`, details(row), async ({ page, dashboardPage, header, protectedPage }) => {
+    test(title(row), details(row), async ({ page, dashboardPage, header, protectedPage }) => {
       await dashboardPage.open();
       await header.navigate('Sign Out');
       await expect(page).toHaveRoute(data.loginRoute);
@@ -31,7 +31,7 @@ test.describe(data.title, { tag: `@${data.feature}` }, () => {
   }
 
   for (const row of data.backAfterSignOut) {
-    test(`${row.tc}: ${row.name}`, details(row), async ({ page, dashboardPage, header, loginPage }) => {
+    test(title(row), details(row), async ({ page, dashboardPage, header, loginPage }) => {
       await dashboardPage.open();
       await header.navigate('Sign Out');
       await expect(page).toHaveRoute(data.loginRoute);
@@ -45,7 +45,7 @@ test.describe(data.title, { tag: `@${data.feature}` }, () => {
 
   // A UI login empties the shared cart, so this test holds the cart lock.
   for (const row of data.loginAgain) {
-    test(`${row.tc}: ${row.name}`, { ...details(row), lock: Lock.cart }, async ({ page, dashboardPage, header, loginPage }) => {
+    test(title(row), { ...details(row), lock: Lock.cart }, async ({ page, dashboardPage, header, loginPage }) => {
       await dashboardPage.open();
       await header.navigate('Sign Out');
       await expect(page).toHaveRoute(data.loginRoute);
@@ -59,7 +59,7 @@ test.describe(data.title, { tag: `@${data.feature}` }, () => {
   // Known bug: the signed-out token should be refused by the server; only that assertion is expected to fail.
   // Once fixed, Sign Out ends the shared session for every test, so the logout tests must log in on their own first.
   for (const row of data.sessionAfterSignOut) {
-    test(`${row.tc}: ${row.name}`, details(row), async ({ page, dashboardPage, header, productApi }) => {
+    test(title(row), details(row), async ({ page, dashboardPage, header, productApi }) => {
       await dashboardPage.open();
       await header.navigate('Sign Out');
       await expect(page).toHaveRoute(data.loginRoute);

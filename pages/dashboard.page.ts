@@ -1,9 +1,8 @@
 import { type Locator, type Response } from '@playwright/test';
 import { BasePage } from './base.page';
 import { Endpoint } from '../api/endpoints';
+import { type ProductQuery } from '../api/product.api';
 import { step } from '../utils/step';
-
-type ProductQuery = Record<string, unknown>;
 
 /** Product list with search, price range and category filters. */
 export class DashboardPage extends BasePage {

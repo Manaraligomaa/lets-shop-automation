@@ -4,7 +4,7 @@ import { Endpoint } from '../api/endpoints';
 import { step } from '../utils/step';
 
 export class ProductDetailsPage extends BasePage {
-  protected path = '#/dashboard/product-details/';
+  protected readonly path = '#/dashboard/product-details/';
 
   readonly productName: Locator = this.page.getByRole('heading', { level: 2 });
   readonly productPrice: Locator = this.page.getByRole('heading', { level: 3, name: /^\$/ });
@@ -15,8 +15,7 @@ export class ProductDetailsPage extends BasePage {
   @step('Open product details {0}')
   async openProduct(productId: string): Promise<void> {
     const loaded = this.waitForApi(Endpoint.productDetail, (r) => r.url().endsWith(productId));
-    this.path = `#/dashboard/product-details/${productId}`;
-    await this.open();
+    await this.openPath(`${this.path}${productId}`);
     await loaded;
   }
 

@@ -10,12 +10,17 @@ export abstract class BasePage extends BaseComponent {
     return this.page.locator('.invalid-feedback, .text-danger');
   }
 
-  /**
-   * Waits for the document, not the `load` event: a slow banner image or third-party script must not fail a test.
-   * Readiness comes from the app itself: the spinner, and in subclasses the API response the page needs.
-   */
   async open(): Promise<void> {
-    await this.page.goto(this.path, { waitUntil: 'domcontentloaded' });
+    await this.openPath(this.path);
+  }
+
+  /**
+   * Opens `path`, e.g. the page's route plus a product id. Waits for the document, not the `load` event: a slow
+   * banner image or third-party script must not fail a test. Readiness comes from the app itself: the spinner,
+   * and in subclasses the API response the page needs.
+   */
+  protected async openPath(path: string): Promise<void> {
+    await this.page.goto(path, { waitUntil: 'domcontentloaded' });
     await this.waitForSpinner();
   }
 

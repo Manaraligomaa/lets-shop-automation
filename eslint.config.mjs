@@ -22,6 +22,8 @@ export default tseslint.config(
       'playwright/no-wait-for-timeout': 'error',
       'playwright/no-force-option': 'error',
       'playwright/no-raw-locators': 'error', // specs use page objects only
+      // Titles come from title(row) in utils/test-case.ts, which TypeScript already checks is a string.
+      'playwright/valid-title': ['error', { ignoreTypeOfTestName: true }],
     },
   },
   {
