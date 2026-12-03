@@ -35,7 +35,7 @@ npm run check                       # tsc + eslint
 
 ## Conventions
 - **Specs** import `test`/`expect` from `fixtures/test.ts` (ESLint blocks `@playwright/test`); API specs use `import { apiTest as test }`, so no browser starts. Specs receive page objects and clients from fixtures and assert. No raw locators, no `new SomePage()`, no hard waits (enforced by ESLint).
-- **Test details**: `test(title, details(row), ...)`. `details` adds the ID tags (`@AI-30 @TC-AUTH-10-02`), the row's tags, and a Jira link annotation when `JIRA_URL` is set.
+- **Test details**: `test(title(row), details(row), ...)`. `title` builds "AI-30 TC-AUTH-10-02: name" (no Jira key when the case is not in Jira yet); `details` adds the ID tags (`@AI-30 @TC-AUTH-10-02`), the row's tags, and a Jira link annotation when `JIRA_URL` is set.
 - **Page objects** expose locators and actions, never assertions. Locator order: role → label → test id → CSS (last resort, with a comment why).
 - **Network waits**: start `waitForApi(Endpoint.x)` *before* the action that triggers the request, await it after. Pages open on `domcontentloaded` and then wait for the app's own signals (spinner, API response), never for every image to load.
 - **Steps**: decorate each action with `@step('Title {0}')`; `{n}` inserts argument n. Never put credentials in a title.

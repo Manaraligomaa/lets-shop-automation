@@ -7,9 +7,16 @@ export interface TestCase {
   tc: string;
   /** Jira Subtask key, e.g. "AI-30", when the case is in Jira. */
   jira?: string;
+  /** What the case checks, in a few words. */
+  name: string;
   tags: string[];
   /** A known application bug that makes this case fail; declare the test with `test.fail`. */
   bug?: string;
+}
+
+/** The test title: "<Jira key> <test-case id>: <name>", or "<test-case id>: <name>" when the case is not in Jira. */
+export function title(row: TestCase): string {
+  return `${row.jira ? `${row.jira} ` : ''}${row.tc}: ${row.name}`;
 }
 
 /**

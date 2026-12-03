@@ -1,6 +1,7 @@
 import 'dotenv/config';
 
-function required(name: string): string {
+/** A variable that must be set, e.g. a credential; a missing one fails with its name. */
+export function requireEnv(name: string): string {
   const value = process.env[name];
   if (!value) throw new Error(`Missing environment variable ${name} (see .env.example)`);
   return value;
@@ -32,6 +33,6 @@ export const env = {
   jiraUrl: optionalUrl('JIRA_URL'),
   isCI: !!process.env.CI,
   get user() {
-    return { email: required('USER_EMAIL'), password: required('USER_PASSWORD') };
+    return { email: requireEnv('USER_EMAIL'), password: requireEnv('USER_PASSWORD') };
   },
 };

@@ -1,5 +1,5 @@
 import { test, expect } from '../../fixtures/test';
-import { details, Lock } from '../../utils/test-case';
+import { details, Lock, title } from '../../utils/test-case';
 import { resolve } from '../../utils/test-data';
 import { Endpoint } from '../../api/endpoints';
 import raw from '../../data/AI-14-password-reset.data.json';
@@ -8,7 +8,7 @@ const data = resolve(raw);
 
 test.describe(`${data.story} ${data.title}`, { tag: `@${data.story}` }, () => {
   for (const row of data.openFromLogin) {
-    test(`${row.jira} ${row.tc}: ${row.name}`, details(row), async ({ page, loginPage, passwordResetPage }) => {
+    test(title(row), details(row), async ({ page, loginPage, passwordResetPage }) => {
       await loginPage.open();
       await loginPage.openForgotPassword();
       await expect(page).toHaveRoute(data.resetRoute);
@@ -17,7 +17,7 @@ test.describe(`${data.story} ${data.title}`, { tag: `@${data.story}` }, () => {
   }
 
   for (const row of data.emptyForm) {
-    test(`${row.jira} ${row.tc}: ${row.name}`, details(row), async ({ page, passwordResetPage }) => {
+    test(title(row), details(row), async ({ page, passwordResetPage }) => {
       await passwordResetPage.open();
       await passwordResetPage.submit();
       await expect(passwordResetPage.fieldErrors.filter({ hasText: row.requiredMessagePattern }).first()).toBeVisible();
@@ -27,7 +27,7 @@ test.describe(`${data.story} ${data.title}`, { tag: `@${data.story}` }, () => {
 
   // This test logs in through the UI, which empties the shared cart, so it holds the cart lock.
   for (const row of data.mismatch) {
-    test(`${row.jira} ${row.tc}: ${row.name}`, { ...details(row), lock: Lock.cart }, async ({ page, network, passwordResetPage, loginPage }) => {
+    test(title(row), { ...details(row), lock: Lock.cart }, async ({ page, network, passwordResetPage, loginPage }) => {
       // Never change the shared account's real password.
       await network.block(Endpoint.newPassword);
       await passwordResetPage.open();
@@ -44,7 +44,7 @@ test.describe(`${data.story} ${data.title}`, { tag: `@${data.story}` }, () => {
   }
 
   for (const row of data.unregisteredEmail) {
-    test(`${row.jira} ${row.tc}: ${row.name}`, details(row), async ({ page, passwordResetPage, toast }) => {
+    test(title(row), details(row), async ({ page, passwordResetPage, toast }) => {
       await passwordResetPage.open();
       await passwordResetPage.fillForm(row.email, row.password, row.confirmPassword);
       await passwordResetPage.submit();

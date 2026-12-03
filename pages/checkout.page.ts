@@ -5,7 +5,7 @@ import { step } from '../utils/step';
 
 /** Order page reached from the cart's Checkout or Buy Now; the product ids are in the route. */
 export class CheckoutPage extends BasePage {
-  protected path = '#/dashboard/order';
+  protected readonly path = '#/dashboard/order';
 
   /** Order summary and shipping fields have no roles or labels, so their classes are the last resort. */
   readonly itemTitles: Locator = this.page.locator('.item__title');
@@ -23,8 +23,7 @@ export class CheckoutPage extends BasePage {
   @step('Open the order page for {0}')
   async openFor(productIds: string[]): Promise<void> {
     const loaded = this.waitForApi(Endpoint.productDetail, (r) => r.url().endsWith(productIds[0]));
-    this.path = `#/dashboard/order?prop=${encodeURIComponent(JSON.stringify(productIds))}`;
-    await this.open();
+    await this.openPath(`${this.path}?prop=${encodeURIComponent(JSON.stringify(productIds))}`);
     await loaded;
   }
 
